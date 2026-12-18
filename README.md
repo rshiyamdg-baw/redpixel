@@ -1,16 +1,22 @@
-# React + Vite
+# ReddPixel | Motion study
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A JavaScript exploration of how camera movement, scene transitions and an HTML interface can share one timeline in a React Three Fiber portfolio.
 
-Currently, two official plugins are available:
+## Read the code
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [App.jsx](src/app/App.jsx) gates the scene and layout behind the loading view.
+- [Experience.jsx](src/app/Experience.jsx) and [Layout.jsx](src/app/Layout.jsx) separate the 3D view from the interface.
+- [TimelineBridge.jsx](src/core/timeline/TimelineBridge.jsx) connects the scene to the timeline. Compare the [traversal keyframes](src/core/timeline/traversalKeyframes.js) with the [easing definitions](src/core/timeline/traversalEasing.js) to see where movement and timing are defined.
 
-## React Compiler
+For a separate TypeScript implementation with hardware-aware rendering, see [ReddPixel](https://github.com/Rshiya/reddpixel).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+From the repository root with Node.js and npm installed, run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev
+```
+
+Open the URL Vite prints. Run `npm run build` for the production bundle.
